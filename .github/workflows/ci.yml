@@ -49,3 +49,5 @@ jobs:
           echo "🔍 Checking /characters"
           curl -f "http://localhost:8000/characters?origin_match=contains" | head -n 10
 
+
+
