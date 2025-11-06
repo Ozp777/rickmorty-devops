@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rickmorty
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: rickmorty
+  template:
+    metadata:
+      labels:
+        app: rickmorty
+    spec:
+      containers:
+        - name: rickmorty
+          image: ozposner/rickmorty:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+          readinessProbe:
+            httpGet:
+              path: /healthcheck
+              port: 8000
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /healthcheck
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+
